@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    HF_HOME=/models/hf \
+    HF_HOME=/tmp/hf \
     PORT=8000
 
 WORKDIR /app
@@ -15,7 +15,6 @@ RUN pip install --no-cache-dir \
 
 COPY app.py ./
 
-VOLUME /models
 
 EXPOSE 8000
 
