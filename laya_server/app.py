@@ -46,6 +46,7 @@ GPU_LOCK = threading.Lock()
 # The shared key for the model routes, read from `LAYA_API_KEY`. The backend already sends its
 # `JEV_API_KEY` as `Authorization: Bearer <key>`, so both sides carry the same value.
 API_KEY = os.environ.get("LAYA_API_KEY")
+HF_TOKEN = os.environ.get("HF_TOKEN")
 
 
 def require_api_key(authorization: str | None = Header(default=None)) -> None:
@@ -77,7 +78,7 @@ def _build():
     so the same weights are not held twice.
     """
     router = Router(device=DEVICE, max_loaded=2)
-    router.attach(MODEL, Agent(MODEL_REPO, device=DEVICE))
+    router.attach(MODEL, Agent(MODEL_REPO, device=DEVICE, token=HF_TOKEN))
     return router
 
 
