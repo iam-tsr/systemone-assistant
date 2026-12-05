@@ -2,7 +2,7 @@ import os
 
 import uvicorn
 
-from laya_server import app
+from .app import app
 
 
 def main() -> None:
