@@ -154,9 +154,3 @@ def systemone(request: SystemOneRequest) -> dict:
     except ValueError as exc:
         # A malformed question definition: the caller's problem, and the library's message says why.
         raise HTTPException(400, str(exc))
-
-
-if __name__ == "__main__":
-    import uvicorn
-
-    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))

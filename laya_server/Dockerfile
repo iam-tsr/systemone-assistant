@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir \
         "torch==2.14.1+cpu" \
         -r requirements.txt
 
-COPY app.py ./
+COPY ./src ./
 
 
 EXPOSE 8000
