@@ -1,0 +1,32 @@
+services:
+  laya_server:
+    image: tusharsoni9999/laya-server:v2.0
+    restart: unless-stopped
+    env_file:
+      - ./laya_server/.env
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10m
+
+  backend:
+    image: tusharsoni9999/systemone-assistant:latest
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      JEV_BASE_URL: http://laya_server:8000
+      UNICORN_HOST: 0.0.0.0
+    ports:
+      - "8001:8001"
+    depends_on:
+      laya_server:
+        condition: service_healthy
